@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>AI Correct Score | AI Football Predictions</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0A0F1E; /* deep dark tech background */
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      color: #EFF3F8;
+      line-height: 1.4;
+      padding: 0 0 2rem 0;
+    }
+
+    /* main container — phone first, max width 480px looks great on mobile */
+    .app-container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: radial-gradient(circle at 10% 20%, #111827, #030712);
+      box-shadow: 0 0 0 1px rgba(66, 153, 225, 0.1);
+      min-height: 100vh;
+    }
+
+    /* status bar / simple padding */
+    .content {
+      padding: 1.25rem 1.25rem 2rem;
+    }
+
+    /* header area */
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .icon-box {
+      background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+      width: 56px;
+      height: 56px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.4);
+    }
+    .app-name h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      background: linear-gradient(to right, #FFFFFF, #A5C9FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .app-name p {
+      font-size: 0.75rem;
+      color: #9CA3AF;
+      margin-top: 2px;
+    }
+
+    /* Play Store Button with OFFICIAL BADGE style */
+    .playstore-btn {
+      background: #121212;
+      width: 100%;
+      border: none;
+      border-radius: 48px;
+      padding: 8px 0px 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 1rem 0 1.2rem;
+      text-decoration: none;
+      transition: 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #000000;
+    }
+    .playstore-btn:active {
+      transform: scale(0.97);
+      background: #1A1A1A;
+    }
+    /* google play logo SVG (official style) */
+    .play-logo {
+      width: 40px;
+      height: auto;
+      display: inline-block;
+    }
+    .btn-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+    }
+    .btn-text-small {
+      font-size: 0.65rem;
+      color: #ccc;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+    .btn-text-large {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: white;
+    }
+    .badge-micro {
+      font-size: 0.7rem;
+      background: rgba(255,255,255,0.08);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 40px;
+      margin-bottom: 1rem;
+    }
+
+    /* stat cards grid */
+    .stats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 1.8rem 0;
+    }
+    .stat-card {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(2px);
+      border-radius: 24px;
+      padding: 12px 12px;
+      flex: 1 1 40%;
+      border: 1px solid rgba(59,130,246,0.2);
+    }
+    .stat-number {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #60A5FA;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #9BA3B3;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 1.4rem 0 1rem 0;
+      border-left: 4px solid #3B82F6;
+      padding-left: 12px;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 1.8rem;
+    }
+    .feature-item {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 12px 14px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .feat-emoji {
+      font-size: 28px;
+      background: #1E293B;
+      width: 44px;
+      height: 44px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .feat-text strong {
+      font-size: 1rem;
+      display: block;
+    }
+    .feat-text span {
+      font-size: 0.8rem;
+      color: #CBD5E1;
+    }
+
+    /* scientific method box */
+    .science-box {
+      background: linear-gradient(145deg, #0F172A, #030712);
+      border-radius: 28px;
+      padding: 1.2rem;
+      margin: 1.2rem 0;
+      border: 1px solid #334155;
+    }
+    .science-box h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Disclaimer & legal */
+    .disclaimer {
+      background: rgba(0,0,0,0.5);
+      border-radius: 24px;
+      padding: 1rem 1.2rem;
+      margin: 1.8rem 0 1rem;
+      font-size: 0.7rem;
+      color: #9aa7b9;
+      border-left: 3px solid #F97316;
+    }
+    .disclaimer p {
+      margin-bottom: 0.4rem;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 0.65rem;
+      color: #4B5563;
+      margin-top: 1.8rem;
+    }
+
+    .league-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 1rem 0;
+    }
+    .league {
+      background: #1E293B;
+      padding: 5px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    hr {
+      border-color: #1F2A44;
+      margin: 1rem 0;
+    }
+
+    /* second button style (optional) */
+    .secondary-store {
+      background: #0F2B4D;
+      border: 1px solid #2C3E66;
+      border-radius: 60px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      margin-top: 20px;
+    }
+    .secondary-store:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="content">
+
+    <!-- Logo + identity -->
+    <div class="logo-badge">
+      <div class="icon-box">⚽🤖</div>
+      <div class="app-name">
+        <h1>AI Correct Score</h1>
+        <p>data-driven football analysis &nbsp;•&nbsp; probability insights</p>
+      </div>
+    </div>
+
+    <!-- PLAY STORE BUTTON with official logo (Google Play Badge - style) -->
+    <a class="playstore-btn" href="https://play.google.com/store/apps/details?id=com.aicorrectscore.predictions" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
+      <!-- official play store vector logo replica -->
+      <svg class="play-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.609 1.814L13.792 12L3.609 22.186C3.218 21.788 3 21.259 3 20.69V3.31C3 2.741 3.218 2.212 3.609 1.814Z" fill="#A6C8FF"/>
+        <path d="M4.74 1.214L15.812 8.086L13.791 10.107L3.609 1.814L4.74 1.214Z" fill="#34A853"/>
+        <path d="M15.813 15.914L4.74 22.786L3.609 22.186L13.792 12L15.813 14.021V15.914Z" fill="#EA4335"/>
+        <path d="M16.687 15.015L20.282 12.874C20.696 12.632 20.696 12.048 20.282 11.806L16.687 9.665L13.791 12L16.687 15.015Z" fill="#FBBC04"/>
+        <path d="M20.282 11.806L16.687 9.665L13.791 12L20.282 11.806Z" fill="#FFC107"/>
+        <path d="M16.687 15.015L13.791 12L20.282 12.874L16.687 15.015Z" fill="#FF6D00"/>
+        <path d="M4.74 22.786L13.791 12L3.609 1.814L4.74 22.786Z" fill="#4285F4"/>
+      </svg>
+      <div class="btn-text">
+        <span class="btn-text-small">GET IT ON</span>
+        <span class="btn-text-large">Google Play</span>
+      </div>
+    </a>
+
+    <div class="badge-micro">🧠 Updated daily • Real match intelligence</div>
+
+    <!-- Key stats / reasons to trust -->
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-number">70+</div><div class="stat-label">LEAGUES & CUPS</div></div>
+      <div class="stat-card"><div class="stat-number">99%</div><div class="stat-label">DATA TRANSPARENCY</div></div>
+      <div class="stat-card"><div class="stat-number">ML</div><div class="stat-label">ADVANCED MODELS</div></div>
+      <div class="stat-card"><div class="stat-number">24/7</div><div class="stat-label">UPDATES</div></div>
+    </div>
+
+    <!-- Core value proposition -->
+    <h2 class="section-title">⚡ Why AI Correct Score?</h2>
+    <div class="feature-list">
+      <div class="feature-item"><div class="feat-emoji">🤖</div><div class="feat-text"><strong>Intelligent AI predictions</strong><span>Team form, historical H2H & performance metrics → probability maps.</span></div></div>
+      <div class="feature-item"><div class="feat-emoji">📊</div><div class="feat-text"><strong>Deep match analysis</strong><span>Offensive/defensive efficiency & recent trends → total insight.</span></div></div>
+      <div class="feature-item"><div class="feat-emoji">🏆</div><div class="feat-text"><strong>Comprehensive league coverage</strong><span>Premier League, LaLiga, Serie A, Bundesliga, UCL & more.</span></div></div>
+      <div class="feature-item"><div class="feat-emoji">📅</div><div class="feat-text"><strong>Daily updates</strong><span>Fresh data-driven analysis before every matchday.</span></div></div>
+      <div class="feature-item"><div class="feat-emoji">🎯</div><div class="feat-text"><strong>User-friendly interface</strong><span>Designed for football lovers: clean, fast, and professional.</span></div></div>
+    </div>
+
+    <!-- Leagues at glance -->
+    <div class="league-strip">
+      <span class="league">🇪🇸 LaLiga</span><span class="league">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</span><span class="league">🇮🇹 Serie A</span>
+      <span class="league">🇩🇪 Bundesliga</span><span class="league">🇫🇷 Ligue 1</span><span class="league">⭐ UCL</span><span class="league">🌍 UEL</span>
+    </div>
+
+    <!-- Scientific method section matches the store listing -->
+    <div class="science-box">
+      <h3>🧬 Based on scientific & mathematical models</h3>
+      <p style="font-size: 0.85rem; margin-top: 6px;">We evaluate historical patterns and statistical distributions. AI Correct Score believes in the power of numbers — predicting potential outcomes through objective probability. No guesswork, just advanced machine learning and deep stats.</p>
+    </div>
+
+    <!-- transparency note: data privacy & encryption -->
+    <div style="background: #0B1120; border-radius: 20px; padding: 12px 16px; margin: 1rem 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+      <span style="font-size: 24px;">🔒</span>
+      <span style="font-size: 0.8rem;"><strong>Data security:</strong> No data shared with third parties. Traffic encrypted. No personal data collected — your privacy matters.</span>
+    </div>
+
+    <!-- IMPORTANT DISCLAIMER (as described in Play Store) -->
+    <div class="disclaimer">
+      <p><strong>⚠️ Important notice — informational only</strong></p>
+      <p>• This application is an analytical tool for <strong>entertainment and informational purposes only</strong>.<br>
+      • AI Correct Score does <strong>not</strong> offer real-money gambling, nor any in-app betting functionality.<br>
+      • Sports events are unpredictable. Even with advanced AI, we cannot guarantee 100% accuracy or specific results.<br>
+      • Users must be <strong>18+</strong> to use this app. We encourage responsible use.<br>
+      • The developer is not liable for decisions made based on predictions. Use the data wisely.</p>
+    </div>
+
+    <!-- extra trust: developer & contact -->
+    <hr>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0.5rem 0;">
+      <div><span style="color:#6B7280;">📧 support & feedback</span><br><a href="mailto:obadiakipkip3@gmail.com" style="color:#90CDF4; text-decoration: none;">obadiakipkip3@gmail.com</a></div>
+      <div><span style="color:#6B7280;">👤 Developer</span><br><span style="font-size:0.8rem;">obadiah kiprono kirop</span></div>
+    </div>
+
+    <!-- small footer: all rights + last update mimic -->
+    <div class="footer-note">
+      AI Correct Score © 2026 • Version 2.4 • Data updated: May 2026<br>
+      This landing page is phone-optimized — get the official app on Google Play.
+    </div>
+
+    <!-- second cta: playstore with same logo style but compact -->
+    <a class="secondary-store" href="https://play.google.com/store/apps/details?id=com.aicorrectscore.predictions" target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.609 1.814L13.792 12L3.609 22.186C3.218 21.788 3 21.259 3 20.69V3.31C3 2.741 3.218 2.212 3.609 1.814Z" fill="#A6C8FF"/>
+        <path d="M4.74 1.214L15.812 8.086L13.791 10.107L3.609 1.814L4.74 1.214Z" fill="#34A853"/>
+        <path d="M15.813 15.914L4.74 22.786L3.609 22.186L13.792 12L15.813 14.021V15.914Z" fill="#EA4335"/>
+        <path d="M16.687 15.015L20.282 12.874C20.696 12.632 20.696 12.048 20.282 11.806L16.687 9.665L13.791 12L16.687 15.015Z" fill="#FBBC04"/>
+        <path d="M20.282 11.806L16.687 9.665L13.791 12L20.282 11.806Z" fill="#FFC107"/>
+        <path d="M16.687 15.015L13.791 12L20.282 12.874L16.687 15.015Z" fill="#FF6D00"/>
+        <path d="M4.74 22.786L13.791 12L3.609 1.814L4.74 22.786Z" fill="#4285F4"/>
+      </svg>
+      <span>Visit Google Play Store</span>
+    </a>
+
+  </div> <!-- end content -->
+</div> <!-- end app-container -->
+</body>
+</html>
